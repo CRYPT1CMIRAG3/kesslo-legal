@@ -6,7 +6,7 @@ Privacy policy and terms of use for Kesslo, served by GitHub Pages.
 - Terms of use: https://crypt1cmirag3.github.io/kesslo-legal/terms.html
 - Account deletion (for Play): https://crypt1cmirag3.github.io/kesslo-legal/privacy.html#delete-account
 
-Contact: contact.nutri.scan.fit@gmail.com
+Contact: contact@kesslo.app
 
 ## Updating
 

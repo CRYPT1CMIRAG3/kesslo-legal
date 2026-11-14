@@ -11,16 +11,18 @@ nav{font-size:.95rem;color:var(--muted)}nav a{margin-right:1em}
 </style></head>
 <body><main><nav><a href="./">Kesslo</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
 <h1 id="kesslo-privacy-policy">Kesslo Privacy Policy</h1>
-<p><em>Last updated: 10 November 2026</em></p>
+<p><em>Last updated: 14 November 2026</em></p>
 <p>Kesslo ("the app", "we") gives you a personal score for packaged food from
-a photo of its label. The app is made by Nikhil Anand, Dubai, United Arab Emirates,
-who is responsible for your data ("data controller"). Contact: contact.nutri.scan.fit@gmail.com.</p>
+a photo of its label. The app is made by Nikhil Anand, who is responsible
+for your data ("data controller"). Contact: contact@kesslo.app.</p>
 <p>The short version:</p>
 <ul>
 <li><strong>By default, everything stays on your phone.</strong> The AI that reads labels
-  runs on your phone. Your profile and scans are stored encrypted on your
-  phone. You don't need an account.</li>
-<li><strong>Photos are never stored.</strong> Not on your phone, not on our server.</li>
+  and answers your questions runs on your phone. Your profile and scans are
+  stored encrypted on your phone. You don't need an account.</li>
+<li><strong>Photos are never stored on our server.</strong> On your phone, a photo is kept
+  only while its scan waits in the scan queue, encrypted, and is deleted as
+  soon as the AI has read it.</li>
 <li><strong>Some things you can switch on send data off your phone:</strong> an account
   (to use Kesslo on several phones), Cloud AI (for phones that are too
   slow for on-device AI), crash reports, and purchases. Free users also see
@@ -38,19 +40,31 @@ who is responsible for your data ("data controller"). Contact: contact.nutri.sca
 </thead>
 <tbody>
 <tr>
-<td>Your profile: age, sex, height, weight, unit system, activity level, goals, allergies, diets, health conditions, pregnancy or breastfeeding</td>
+<td>Your profile: age, sex, height, weight, the units you chose, activity level, goals, allergies, diets, health conditions (including any you type in your own words), pregnancy or breastfeeding</td>
 <td>To work out your daily targets and score food for you</td>
+</tr>
+<tr>
+<td>Profile changes the AI hasn't checked yet (section 1.2)</td>
+<td>So a new or edited profile can be checked before it is saved</td>
 </tr>
 <tr>
 <td>Your scans: the text the AI read from the label, product name, nutrients, score, flags and reasons</td>
 <td>So you can see your history</td>
 </tr>
 <tr>
-<td>Settings (theme, chosen AI model, crash report choice, Cloud AI consent)</td>
+<td>Questions you asked about a scanned product, and the AI's answers</td>
+<td>So you can see the conversation when you open the scan again</td>
+</tr>
+<tr>
+<td>Scans waiting in the scan queue: up to two label photos each, until the AI has read them (section 1.1)</td>
+<td>So you can keep scanning while another scan is read, or while Cloud AI can't be reached</td>
+</tr>
+<tr>
+<td>Settings (app language, theme, chosen AI model, crash report choice, Cloud AI consent, that you accepted the terms)</td>
 <td>To remember your choices</td>
 </tr>
 <tr>
-<td>An app log (event names and timings, no label text or health details)</td>
+<td>An app log (event names, timings and photo-check numbers such as brightness and sharpness; no photos, label text or health details)</td>
 <td>So you can copy it and send it to us by hand if something goes wrong</td>
 </tr>
 </tbody>
@@ -66,10 +80,35 @@ it to its own temporary folder only so you can share or save it, and deletes
 that copy about 2 minutes after you share it (and again before the next
 export and when the app starts). Where you save or send the file is up to
 you.</p>
-<p>Label photos you take or pick are kept in memory only while the scan runs.
-The temporary file from the camera or photo picker is deleted as soon as it
-has been read. Photos are never saved to your gallery, app storage or any
-server.</p>
+<h3 id="11-label-photos-and-the-scan-queue">1.1 Label photos and the scan queue</h3>
+<p>Label photos you take or pick are read by the AI and then let go. The
+temporary file from the camera or photo picker is deleted as soon as it has
+been read. Photos are never saved to your gallery and never synced to your
+account.</p>
+<p>Before the AI reads a photo, the app checks on your phone whether it is too
+dark, too bright, blurry, has glare or cuts off the label, and suggests a
+retake. This check is simple image maths on the phone: nothing is sent
+anywhere, and only the measured numbers go into the app log.</p>
+<p>If you scan while another scan is still being read, or while Cloud AI can't
+be reached (for example when you're offline), the scan waits in a queue of
+up to 10 scans. Its photos are kept inside the encrypted database on your
+phone, never synced, and deleted as soon as the AI has read them or you
+delete the scan from the queue. The AI's answer then waits in the queue
+until you confirm the product name.</p>
+<h3 id="12-profile-check">1.2 Profile check</h3>
+<p>When you create or change your profile, the AI you picked checks it for
+mistakes (for example a height that can't be right) right before your next
+scan. Until it passes, the change is kept on your phone as a draft and your
+previous profile stays in use. With an on-device model the check runs on
+your phone; with Cloud AI the profile is sent as described in section 2.3.</p>
+<h3 id="13-scanning-without-a-profile">1.3 Scanning without a profile</h3>
+<p>If you have an account but haven't set up a profile yet, you can still scan.
+The AI then scores the food for a typical adult instead of for you. With
+Cloud AI the app sends stand-in values for that typical adult, not anything
+about you.</p>
+<h3 id="14-home-screen-widget">1.4 Home screen widget</h3>
+<p>The home screen widget only opens the scanner. It doesn't show or store any
+of your data.</p>
 <h2 id="2-data-that-leaves-your-phone-and-who-receives-it">2. Data that leaves your phone, and who receives it</h2>
 <h3 id="21-ai-model-download-hugging-face">2.1 AI model download (Hugging Face)</h3>
 <p>The first time you scan with an on-device model, the app downloads the
@@ -85,8 +124,10 @@ iPhone) nothing is downloaded and everything runs on the phone.</p>
   with Google or Apple, the account id, email address and name that Google
   or Apple share with us;</li>
 <li>your user id (a random id created for your account);</li>
-<li>a copy of your profile, your scans (text only, never photos) and your
-  theme setting, so they appear on your other phones.</li>
+<li>a copy of your profile, your scans (text only, never photos) with the
+  questions you asked about them and the AI's answers, and your theme
+  setting, so they appear on your other phones. Your app language, profile
+  drafts and the scan queue are not synced.</li>
 </ul>
 <p>Before you sign in, the app tells you that your health profile and scan
 history will be stored in your account. By signing in you give your
@@ -109,31 +150,48 @@ administrators can technically access the database, and we only do so to
 keep the service running or when the law requires it. The data is not
 end-to-end encrypted. Supabase keeps short-lived security logs of sign-ins
 (including IP address).</p>
-<p>When you create an account, sign in or reset your password, the app runs
-an invisible <strong>Cloudflare Turnstile</strong> check (Cloudflare, Inc.) to stop
-bots. Cloudflare sees technical details about your device and connection
-for this check only. Cloudflare's handling of this data is described in the
-Turnstile Privacy Addendum: <a href="https://www.cloudflare.com/turnstile-privacy-policy/">https://www.cloudflare.com/turnstile-privacy-policy/</a></p>
+<p><strong>Account emails (Resend).</strong> Emails about your account, such as confirming
+your email address or resetting your password, are sent from
+no-reply@kesslo.app through <strong>Resend</strong> (Resend, Inc., USA). Resend receives
+your email address and the content of that email, only to deliver it, and
+keeps delivery logs as described in its privacy policy:
+<a href="https://resend.com/legal/privacy-policy">https://resend.com/legal/privacy-policy</a></p>
+<p><strong>Bot check (Cloudflare Turnstile).</strong> When you open the form to create an
+account, sign in or reset your password, the app runs an invisible
+<strong>Cloudflare Turnstile</strong> check (Cloudflare, Inc.) to stop bots. Cloudflare
+sees technical details about your device and connection for this check
+only. Cloudflare's handling of this data is described in the Turnstile
+Privacy Addendum: <a href="https://www.cloudflare.com/turnstile-privacy-policy/">https://www.cloudflare.com/turnstile-privacy-policy/</a></p>
 <h3 id="23-cloud-ai-google-gemini-optional">2.3 Cloud AI (Google Gemini) — optional</h3>
 <p>If your phone is too slow for on-device AI, you can pick <strong>Cloud AI</strong>. It
 needs an account, and the app asks for your agreement once on each phone
-before it is used. With Cloud AI, each scan or re-scan sends:</p>
+before it is used. Cloud AI sends data over an encrypted connection to
+Kesslo's server (a Supabase Edge Function), which passes it to <strong>Google
+Gemini</strong> (Google LLC) and returns the answer to your phone:</p>
 <ul>
-<li>the label photos (or, for a re-scan, the label text saved earlier), and</li>
-<li>the parts of your profile used for scoring: age, sex, height, weight,
-  activity level, goals, allergies, diets, health conditions and pregnancy
-  or breastfeeding,</li>
+<li><strong>Scans and re-scans:</strong> the label photos (or, for a re-scan, the label
+  text saved earlier), the parts of your profile used for scoring (age, sex,
+  height, weight, activity level, goals, allergies, diets, health conditions
+  and pregnancy or breastfeeding) and the app language, so the AI answers in
+  it.</li>
+<li><strong>Profile checks</strong> (section 1.2): your profile only, no photos or labels.</li>
+<li><strong>Questions about a scanned product:</strong> your question, the label text read
+  at scan time, the product's name, score and band, your profile and your
+  daily targets. No photos are sent. A question that tries to change the
+  AI's instructions or asks about anything other than that product is
+  stopped before it reaches Google.</li>
 </ul>
-<p>over an encrypted connection to Kesslo's server (a Supabase Edge
-Function), which passes them to <strong>Google Gemini</strong> (Google LLC) to score the
-label and returns the result to your phone. Your name and email are not
-sent to Google. We use Google's paid Gemini API, under which Google does not
-use the content to train or improve its models. Google may keep requests for
-a limited time to detect abuse, as its terms allow.</p>
-<p>Our server does not store or log the photos, the profile details or the
-result. It only records, per account, how many Cloud AI scans you used each
-day, and logs the time taken and size of each request. A scan that fails on
-our side is not counted.</p>
+<p>Your name and email are not sent to Google. We use Google's paid Gemini API,
+under which Google does not use the content to train or improve its models.
+Google may keep requests for a limited time to detect abuse, as its terms
+allow.</p>
+<p>Our server does not store or log the photos, the profile details, your
+questions or the AI's answers. Per account it only records how many Cloud AI
+scans and questions you used each day and how many profile checks you used
+each week, and it logs the time taken, size and type of each request. A
+request that fails on our side is not counted.</p>
+<p>Answering questions with Cloud AI needs the <strong>Cloud AI + Ask</strong> subscription.
+On-device models answer questions for free, without sending anything.</p>
 <p><strong>Free Cloud AI scans.</strong> Without a Cloud AI subscription you get a limited
 number of free Cloud AI scans per phone. To count them, the app sends an id for your
 phone (on Android the system's app-specific Android ID; on iPhone a random id
@@ -141,30 +199,30 @@ the app stores in your Keychain). The server stores only a one-way, salted
 hash of that id together with the week and the number of free scans used. It
 is not linked to your account.</p>
 <h3 id="24-purchases-google-play-app-store-and-revenuecat">2.4 Purchases (Google Play, App Store and RevenueCat)</h3>
-<p>You can buy <strong>Remove ads</strong> (one time) or subscribe to <strong>Cloud AI</strong>.
-Payments are handled by Google Play or Apple's App Store; we never see your
-card or payment details. We use <strong>RevenueCat</strong> (RevenueCat, Inc., USA) to
-check what you have bought. RevenueCat receives your purchase history and
-receipts from the store, a random app user id and, if you are signed in,
-your Kesslo user id (so our server can check your Cloud AI subscription),
-plus basic device information such as the app version, OS version, country
-and IP address. When you sign in or out, the app asks RevenueCat to check
-your Google Play or App Store purchases again, so what you bought stays
-active without you having to restore it. We do not send RevenueCat your
-email, profile or scans.</p>
+<p>You can buy <strong>Remove ads</strong> (one time) or subscribe to <strong>Cloud AI</strong> or
+<strong>Cloud AI + Ask</strong>. Payments are handled by Google Play or Apple's App
+Store; we never see your card or payment details. We use <strong>RevenueCat</strong>
+(RevenueCat, Inc., USA) to check what you have bought. RevenueCat receives
+your purchase history and receipts from the store, a random app user id and,
+if you are signed in, your Kesslo user id (so our server can check your
+subscription), plus basic device information such as the app version, OS
+version, country and IP address. When you sign in or out, the app asks
+RevenueCat to check your Google Play or App Store purchases again, so what
+you bought stays active without you having to restore it. We do not send
+RevenueCat your email, profile, scans or questions.</p>
 <h3 id="25-ads-google-admob-free-users-only">2.5 Ads (Google AdMob) — free users only</h3>
-<p>If you haven't bought Remove ads or Cloud AI, the app shows ads: a banner
-at the bottom of the Home and History screens, a full-screen ad after a scan
-finishes and before its result, and a full-screen ad when you open the app
-or come back to it after a while. Ads never cover a scan result or an
-allergy warning. Ads are provided by <strong>Google AdMob</strong>
+<p>If you haven't bought Remove ads or a subscription, the app shows ads: a
+banner at the bottom of the Home and History screens, a full-screen ad after
+a scan finishes and before its result, and a full-screen ad when you open
+the app or come back to it after a while. Ads never cover a scan result or
+an allergy warning. Ads are provided by <strong>Google AdMob</strong>
 (Google LLC). We ask only for <strong>non-personalised ads</strong>,
 which are chosen from the app and general context, not from a profile of
 you. To show ads, measure them and prevent fraud, the AdMob SDK collects
 data such as your IP address (used for approximate location), the
 advertising id of your phone, device and app information, and how you
-interact with the ads. We never give AdMob your health profile, scans, label
-text or photos.</p>
+interact with the ads. We never give AdMob your health profile, scans,
+questions, label text or photos.</p>
 <ul>
 <li>On iPhone the app does not ask to track you, and Kesslo does not track
   you across other companies' apps or websites.</li>
@@ -172,8 +230,8 @@ text or photos.</p>
   ad loads; you can change your choice in Settings › Kesslo Plus ›
   Ad privacy choices.</li>
 <li>You can reset or delete your advertising id in your phone's settings.</li>
-<li>If you bought Remove ads or Cloud AI, the app doesn't show ads and only
-  loads the ad SDK if you choose to watch a rewarded ad.</li>
+<li>If you bought Remove ads or a subscription, the app doesn't show ads and
+  only loads the ad SDK if you choose to watch a rewarded ad.</li>
 </ul>
 <p><strong>Rewarded ads.</strong> In some countries you can choose to watch an ad to get an
 extra free Cloud AI scan. To decide whether to offer this, the app checks
@@ -193,7 +251,7 @@ Software, Inc., USA) when it crashes. A report holds only the error type,
 the stack trace, the app version, OS version and phone model. Error
 messages, screenshots, breadcrumbs, user and request data are removed before
 sending, and no user id is attached. Reports never include your health
-details, label text or scores.</p>
+details, label text, questions or scores.</p>
 <h3 id="27-what-we-do-not-do">2.7 What we do not do</h3>
 <ul>
 <li>We do not sell or rent your data.</li>
@@ -212,15 +270,19 @@ details, label text or scores.</p>
 </thead>
 <tbody>
 <tr>
-<td>Scoring food and keeping your history on your phone</td>
+<td>Scoring food, checking your profile, answering questions and keeping your history on your phone</td>
 <td>You use the app on your phone; we don't receive this data</td>
 </tr>
 <tr>
-<td>Account and sync of your health profile and scans</td>
+<td>Account and sync of your health profile, scans and questions</td>
 <td>Your explicit consent (given when you sign in), and to provide the service you asked for</td>
 </tr>
 <tr>
-<td>Cloud AI</td>
+<td>Account emails (Resend)</td>
+<td>To provide the account you asked for (contract)</td>
+</tr>
+<tr>
+<td>Cloud AI scans, profile checks and questions</td>
 <td>Your explicit consent (the Cloud AI agreement)</td>
 </tr>
 <tr>
@@ -240,7 +302,7 @@ details, label text or scores.</p>
 <td>Your consent (the switch)</td>
 </tr>
 <tr>
-<td>Security and preventing abuse (sign-in logs, captcha, limits)</td>
+<td>Security and preventing abuse (sign-in logs, bot check, limits, blocking questions that try to misuse the AI)</td>
 <td>Our legitimate interest in keeping the service safe</td>
 </tr>
 </tbody>
@@ -262,7 +324,11 @@ your account. Withdrawing doesn't affect what happened before.</p>
 <td>Until you delete it, delete all data, sign out, or uninstall</td>
 </tr>
 <tr>
-<td>Account data (email, profile, scans)</td>
+<td>Photos of scans in the scan queue</td>
+<td>Until the AI has read them or you delete the scan</td>
+</tr>
+<tr>
+<td>Account data (email, profile, scans with their questions and answers)</td>
 <td>Until you delete it or your account</td>
 </tr>
 <tr>
@@ -270,16 +336,20 @@ your account. Withdrawing doesn't affect what happened before.</p>
 <td>Until you delete your account</td>
 </tr>
 <tr>
-<td>Cloud AI photos and profile details</td>
+<td>Cloud AI photos, profile details, questions and answers</td>
 <td>Not stored by us; held by Google only as its paid API terms allow</td>
 </tr>
 <tr>
-<td>Cloud AI daily usage counts</td>
-<td>About 4 weeks, then deleted</td>
+<td>Cloud AI usage counts (scans and questions per day, profile checks per week)</td>
+<td>About 4 to 5 weeks, then deleted by a weekly clean-up</td>
 </tr>
 <tr>
 <td>Free-scan counts and rewarded-ad records (hashed phone id)</td>
-<td>Weekly counters, not linked to you, deleted after about 4 weeks</td>
+<td>Weekly counters, not linked to you, deleted after about 5 weeks</td>
+</tr>
+<tr>
+<td>Account emails</td>
+<td>Delivery logs as kept by Resend</td>
 </tr>
 <tr>
 <td>Purchase records (RevenueCat, stores)</td>
@@ -299,17 +369,18 @@ your account. Withdrawing doesn't affect what happened before.</p>
 <p>In the app you can, at any time:</p>
 <ul>
 <li><strong>See and export</strong> your data: Settings › Export my data (JSON file with
-  your profile and your scans, including their allergy and diet warnings).</li>
+  your profile and your scans, including their allergy and diet warnings
+  and the questions you asked about them).</li>
 <li><strong>Correct</strong> it: edit your profile in Settings.</li>
-<li><strong>Delete</strong> one scan, or everything: Settings › Delete all data (this also
-  empties your account and your other signed-in phones if you are signed
-  in).</li>
+<li><strong>Delete</strong> one scan (with its questions), a scan waiting in the queue, or
+  everything: Settings › Delete all data (this also empties your account and
+  your other signed-in phones if you are signed in).</li>
 <li><strong>Delete your account</strong>: Settings › Account › Delete account. This
   permanently deletes your account and everything in it, and the data on
   that phone.</li>
 </ul>
 <p><span id="delete-account"></span><strong>Deleting your account without the app.</strong> If you no longer have the app,
-email contact.nutri.scan.fit@gmail.com from the address of your account with the subject
+email contact@kesslo.app from the address of your account with the subject
 "Delete my Kesslo account". We will delete the account and all its data
 within 30 days and confirm by email. Purchases are kept by Google or Apple
 as their own records; cancel a subscription in your Play or App Store
@@ -318,7 +389,7 @@ account (deleting the Kesslo account does not cancel it).</p>
 other US states), you may also have the right to access, correct, delete or
 port your data, to object to or restrict its use, to withdraw consent, and
 to nominate someone to act for you. To use any of these rights, email
-contact.nutri.scan.fit@gmail.com. We will answer within 30 days. You can also complain to
+contact@kesslo.app. We will answer within 30 days. You can also complain to
 your data protection authority (in India, the Data Protection Board of
 India; in the UK, the ICO; in the EU, your local supervisory authority).</p>
 <h2 id="6-security">6. Security</h2>
@@ -326,29 +397,32 @@ India; in the UK, the ICO; in the EU, your local supervisory authority).</p>
 (fingerprint or face). All connections use HTTPS. Account data can only be
 read with your own signed-in session (row-level security), passwords are
 stored only as hashes by Supabase, and our server's secret keys are never
-in the app. No system is perfectly secure; if a breach affects your data we
+in the app. The AI that answers questions has no access to our database or
+to any other user's data: it only sees what your phone sends for that
+question. No system is perfectly secure; if a breach affects your data we
 will tell you and the authorities as the law requires.</p>
 <h2 id="7-international-transfers">7. International transfers</h2>
-<p>Account data is stored in India. Google (Gemini, AdMob), RevenueCat, Sentry
-and Cloudflare may process data in the United States and other countries.
-Where EU/UK law applies, these transfers are covered by the providers'
-standard contractual clauses or equivalent safeguards.</p>
+<p>Account data is stored in India. Google (Gemini, AdMob), RevenueCat,
+Resend, Sentry and Cloudflare may process data in the United States and
+other countries. Where EU/UK law applies, these transfers are covered by the
+providers' standard contractual clauses or equivalent safeguards.</p>
 <h2 id="8-children">8. Children</h2>
 <p>Kesslo is for people aged 13 and over. We don't knowingly collect data
 from children under 13. If you think a child under 13 has created an
-account, email contact.nutri.scan.fit@gmail.com and we will delete it. Users under 18 should
+account, email contact@kesslo.app and we will delete it. Users under 18 should
 use the app with a parent's or guardian's agreement where local law
 requires it.</p>
 <h2 id="9-health-information-disclaimer">9. Health information disclaimer</h2>
-<p>Kesslo's scores are AI estimates to help you compare food. They are not
-medical advice. If the AI flags an allergen from your profile, the app
-always shows the product as "Not safe" with a score of 0; if it flags none,
-that does not mean the product is safe. Always check the label yourself,
-especially for allergens.</p>
+<p>Kesslo's scores, and the AI's answers to your questions, are AI estimates
+to help you compare food. They are not medical advice. A score made without
+a profile is for a typical adult, not for you. If the AI flags an allergen
+from your profile, the app always shows the product as "Not safe" with a
+score of 0; if it flags none, that does not mean the product is safe. Always
+check the label yourself, especially for allergens.</p>
 <h2 id="10-changes">10. Changes</h2>
 <p>If we change this policy, we will update the date at the top, and tell you in
 the app if the change is significant (for example a new kind of data or a new
 provider).</p>
 <h2 id="11-contact">11. Contact</h2>
-<p>Nikhil Anand · Dubai, United Arab Emirates · contact.nutri.scan.fit@gmail.com</p>
+<p>Nikhil Anand · contact@kesslo.app</p>
 </main></body></html>

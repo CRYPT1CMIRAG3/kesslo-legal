@@ -11,7 +11,7 @@ nav{font-size:.95rem;color:var(--muted)}nav a{margin-right:1em}
 </style></head>
 <body><main><nav><a href="./">Kesslo</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
 <h1 id="kesslo-privacy-policy">Kesslo Privacy Policy</h1>
-<p><em>Last updated: 14 November 2026</em></p>
+<p><em>Last updated: 17 December 2026</em></p>
 <p>Kesslo ("the app", "we") gives you a personal score for packaged food from
 a photo of its label. The app is made by Nikhil Anand, who is responsible
 for your data ("data controller"). Contact: contact@kesslo.app.</p>
@@ -25,7 +25,8 @@ for your data ("data controller"). Contact: contact@kesslo.app.</p>
   soon as the AI has read it.</li>
 <li><strong>Some things you can switch on send data off your phone:</strong> an account
   (to use Kesslo on several phones), Cloud AI (for phones that are too
-  slow for on-device AI), crash reports, and purchases. Free users also see
+  slow for on-device AI), push notifications, reporting an AI answer, crash
+  reports, and purchases. Free users also see
   ads. Each is explained below.</li>
 <li><strong>We don't sell your data</strong>, we don't show personalised ads, and we never
   give your health details to advertisers.</li>
@@ -190,7 +191,15 @@ questions or the AI's answers. Per account it only records how many Cloud AI
 scans and questions you used each day and how many profile checks you used
 each week, and it logs the time taken, size and type of each request. A
 request that fails on our side is not counted.</p>
-<p>Answering questions with Cloud AI needs the <strong>Cloud AI + Ask</strong> subscription.
+<p><strong>Background scans on iPhone.</strong> If you leave Kesslo while Cloud AI scans are
+still waiting, the app hands them to our server so they can finish while
+the app is closed. The server sends the same data to Google Gemini as for a
+scan on screen. It keeps only the AI's reply (the score and its
+explanation, or an error code) for your account, never the photos or your
+profile, until the app comes back and collects it. The app then deletes the
+reply from our server; any reply not collected is deleted automatically
+after one day. Only you can read your replies.</p>
+<p>Answering questions with Cloud AI needs the <strong>Kesslo Max</strong> subscription.
 On-device models answer questions for free, without sending anything.</p>
 <p><strong>Free Cloud AI scans.</strong> Without a Cloud AI subscription you get a limited
 number of free Cloud AI scans per phone. To count them, the app sends an id for your
@@ -199,8 +208,8 @@ the app stores in your Keychain). The server stores only a one-way, salted
 hash of that id together with the week and the number of free scans used. It
 is not linked to your account.</p>
 <h3 id="24-purchases-google-play-app-store-and-revenuecat">2.4 Purchases (Google Play, App Store and RevenueCat)</h3>
-<p>You can buy <strong>Remove ads</strong> (one time) or subscribe to <strong>Cloud AI</strong> or
-<strong>Cloud AI + Ask</strong>. Payments are handled by Google Play or Apple's App
+<p>You can buy <strong>Remove ads</strong> (one time) or subscribe to <strong>Kesslo Plus</strong> or
+<strong>Kesslo Max</strong>. Payments are handled by Google Play or Apple's App
 Store; we never see your card or payment details. We use <strong>RevenueCat</strong>
 (RevenueCat, Inc., USA) to check what you have bought. RevenueCat receives
 your purchase history and receipts from the store, a random app user id and,
@@ -252,7 +261,29 @@ the stack trace, the app version, OS version and phone model. Error
 messages, screenshots, breadcrumbs, user and request data are removed before
 sending, and no user id is attached. Reports never include your health
 details, label text, questions or scores.</p>
-<h3 id="27-what-we-do-not-do">2.7 What we do not do</h3>
+<h3 id="27-push-notifications-firebase-optional-off-by-default">2.7 Push notifications (Firebase) — optional, off by default</h3>
+<p>Kesslo can send occasional news and tips. They are off until you say yes
+(the app asks once, after your first saved scan, and you can change it in
+Settings). If you turn them on, your phone gets a device token from
+<strong>Firebase Cloud Messaging</strong> (Google LLC; on iPhone through Apple's push
+service), and the app subscribes it to a general topic and to your app
+language, so a message can go to everyone or to one language. Firebase
+receives that token, the topics, the app and phone details needed to
+deliver messages, and your IP address. Kesslo does not store the token, and
+messages are written by hand, the same for everyone, never about your scans
+or health. Firebase Analytics and automatic data collection are switched
+off. Turning notifications off in Settings removes your phone from the
+topics.</p>
+<h3 id="28-reporting-an-ai-answer">2.8 Reporting an AI answer</h3>
+<p>You can report a result or an AI answer that looks wrong, unsafe or
+offensive. A report holds only what you choose to send: the AI's text, your
+question (if any), the reason you picked, your note, the AI model and the
+app language. If you are signed in it is linked to your account. It never
+includes your profile or photos. Reports are stored on our server, can only
+be read by us, and are used to find and fix problems with the AI. In builds
+without an account server, reporting opens an email to support@kesslo.app
+instead.</p>
+<h3 id="29-what-we-do-not-do">2.9 What we do not do</h3>
 <ul>
 <li>We do not sell or rent your data.</li>
 <li>We do not use analytics or tracking tools.</li>
@@ -298,6 +329,18 @@ details, label text, questions or scores.</p>
 <td>Our legitimate interest in funding the free app; consent where the law requires it (EU/UK/CH consent form)</td>
 </tr>
 <tr>
+<td>Finishing Cloud AI scans in the background on iPhone</td>
+<td>Your explicit consent (the Cloud AI agreement)</td>
+</tr>
+<tr>
+<td>Push notifications</td>
+<td>Your consent (you turn them on)</td>
+</tr>
+<tr>
+<td>Reports about AI answers</td>
+<td>Your consent (you choose to send a report), and our legitimate interest in keeping the AI safe</td>
+</tr>
+<tr>
 <td>Crash reports</td>
 <td>Your consent (the switch)</td>
 </tr>
@@ -338,6 +381,18 @@ your account. Withdrawing doesn't affect what happened before.</p>
 <tr>
 <td>Cloud AI photos, profile details, questions and answers</td>
 <td>Not stored by us; held by Google only as its paid API terms allow</td>
+</tr>
+<tr>
+<td>Background scan replies (iPhone)</td>
+<td>Until the app collects them, and never more than one day</td>
+</tr>
+<tr>
+<td>Reports about AI answers</td>
+<td>Up to 12 months, then deleted by a monthly clean-up</td>
+</tr>
+<tr>
+<td>Push notification token</td>
+<td>Not stored by us; held by Firebase until you turn notifications off or uninstall the app</td>
 </tr>
 <tr>
 <td>Cloud AI usage counts (scans and questions per day, profile checks per week)</td>
@@ -402,7 +457,7 @@ to any other user's data: it only sees what your phone sends for that
 question. No system is perfectly secure; if a breach affects your data we
 will tell you and the authorities as the law requires.</p>
 <h2 id="7-international-transfers">7. International transfers</h2>
-<p>Account data is stored in India. Google (Gemini, AdMob), RevenueCat,
+<p>Account data is stored in India. Google (Gemini, AdMob, Firebase), RevenueCat,
 Resend, Sentry and Cloudflare may process data in the United States and
 other countries. Where EU/UK law applies, these transfers are covered by the
 providers' standard contractual clauses or equivalent safeguards.</p>
